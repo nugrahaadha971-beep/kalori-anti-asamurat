@@ -161,10 +161,26 @@ Berikan 3 pilihan kombinasi menu Indonesia yang lezat, mudah ditemukan, dan pas 
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
-        hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+        hmr: false,
+        ws: false,
       },
       appType: 'spa',
     });
+
+    app.get('/@vite/client', async (_req, res, next) => {
+      try {
+        const result = await vite.transformRequest('/@vite/client');
+        if (!result) return next();
+        const patchedCode = result.code
+          .replace(/transport\.connect\(createHMRHandler\(handleMessage\)\);?/g, '/* HMR transport disabled */')
+          .replace(/setupForwardConsoleHandler\(transport,\s*forwardConsole\);?/g, '/* console forward disabled */');
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.send(patchedCode);
+      } catch (err) {
+        next(err);
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
