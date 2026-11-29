@@ -1,0 +1,6 @@
+{
+  "name": "KaloriNusantara AI",
+  "description": "Pelacak kalori dan makronutrisi offline-first khusus kuliner Indonesia dengan AI Food Scanner, Text Logger, dan database TKPI Kemenkes.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
