@@ -26,11 +26,11 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm install --legacy-peer-deps
 
       - name: Install Capacitor Android tooling if missing
         run: |
-          npm install --no-save @capacitor/cli @capacitor/android
+          npm install --no-save @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0 --legacy-peer-deps
 
       - name: Build web assets
         run: npm run build
